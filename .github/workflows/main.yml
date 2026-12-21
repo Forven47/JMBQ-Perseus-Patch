@@ -28,14 +28,14 @@ jobs:
           distribution: "adopt"
 
       - name: Setup Android SDK (platform-tools, build-tools, ndk)
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
-          api-level: 33
-          components: |
+          packages: |
             platform-tools
+            platforms;android-33
             build-tools;32.0.0
             ndk;21.4.7075529
-            cmdline-tools;latest
+
 
       - name: Install system packages (7zip, unzip, jq, wget)
         run: |
